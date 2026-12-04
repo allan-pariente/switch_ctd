@@ -6,6 +6,8 @@
 
 **Traitement / décision.** Rien n'a été imputé ni interpolé : cellules laissées vides. Colonne « Prix de la série du CTD disponible ? » ajoutée dans Future_SEPT25 (formule). Séries manquantes à fournir si besoin (voir questions).
 
+**Précision.** Les historiques de prix incomplets sont un trait connu des données : certains titres n'ont pas tout l'historique. Ici l'absence tient à la source et non à une émission récente, puisque le Bond_ID 4 est émis en 2022 mais sa série ne démarre qu'au 2025-05-20.
+
 ## 2. Important : Future SEPT 25 + séries de prix
 
 **Constat.** La « Base b. (32è) » du fichier future n'est pas reproductible à partir des PX_BID des séries : sur les 113 dates où les deux existent, (PX_BID du CTD − facteur de conversion × prix du future) × 32 diffère de la base fournie de -0.86 en moyenne (médiane -1.00, écart-type 2.60, extrêmes -9.5 / 10.0 trente-deuxièmes). Hypothèse non vérifiable : horodatages différents entre le prix cash utilisé par Bloomberg pour la base et le PX_BID de clôture.
@@ -17,6 +19,8 @@
 **Constat.** Le fichier panier ne porte aucune date. Ses prix sont inférieurs de 0,5 à 2 trente-deuxièmes au PX_BID du 2025-09-19 pour les 12 titres (aucune autre date ne colle mieux). Sa base brute (−2,532) et son repo implicite (7,412) pour T 4 ⅛ 05/31/32 sont presque ceux de la ligne du 2025-09-19 du fichier future (−2,533 et 7,413).
 
 **Traitement / décision.** Date de référence du panier = 2025-09-19 (déduite, pas écrite dans la source). Panier et séries traités comme deux sources distinctes, non réconciliées.
+
+**Précision.** Le panier est celui des titres livrables à l'échéance de septembre 2025. C'est cohérent avec la date déduite : 6 des 12 titres (Bond_ID 1, 2, 3, 5, 6, 7) sont émis après le 2024-12-20, début du future, et le dernier le 2025-09-02. Le panier ne peut donc pas être celui du début du contrat : c'est la composition finale, et l'ensemble des titres existants était plus restreint en début de période.
 
 ## 4. Attention : Séries de prix
 

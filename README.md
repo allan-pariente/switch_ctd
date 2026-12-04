@@ -35,7 +35,7 @@ data/
 | Fichier | Contenu | Lignes | Période |
 |---|---|---|---|
 | `Bonds.csv` | Un titre par ligne : identifiants (CUSIP, ISIN, SEDOL, FIGI), dates (émission, 1er coupon, maturité), coupon, montants émis et en circulation, détentions SOMA, adjudications et réouvertures, métadonnées des séries de prix (52 colonnes). | 12 | n/a |
-| `Basket.csv` | Panier du future : prix, rendement, facteur de conversion, base brute et nette (32èmes), repo implicite et repo réel. | 12 | cotation non datée (≈ 2025-09-19) |
+| `Basket.csv` | Panier des titres livrables à l'échéance (composition finale) : prix, rendement, facteur de conversion, base brute et nette (32èmes), repo implicite et repo réel. | 12 | cotation non datée (≈ 2025-09-19) |
 | `Future_SEP25.csv` | Prix du future, CTD du jour, facteur de conversion, prix et rendement forward du CTD, risque, base brute, repo implicite. | 187 | 2024-12-20 → 2025-09-19 |
 | `Prices_Wide.csv` | PX_BID de clôture des 12 titres (colonnes `B01` à `B12`) et indicateur de jour férié. | 553 | 2024-10-11 → 2026-11-26 |
 | `Prices_Long.csv` | Même contenu que `Prices_Wide.csv` en format long, pratique pour pandas ou R. | 5 309 | idem |
@@ -71,6 +71,7 @@ Le détail est dans `data/Anomalies.md`. À garder en tête avant toute statisti
 - **Trous de couverture** : pour 74 des 187 dates du future, il n'y a pas de prix pour le CTD du jour. Le titre T 2 ⅞ 05/15/32 est CTD du 2024-12-20 au 2025-03-27, mais sa série ne démarre que le 2025-05-20.
 - **Jours fériés** : 23 dates des séries répètent les prix de la veille (colonne indicatrice 1/0) et sont à exclure pour les rendements ou la volatilité. Memorial Day est absent des séries, le traitement n'est donc pas homogène.
 - **Deux sources de base non réconciliées** : la base brute de `Future_SEP25` ne se retrouve pas à partir des PX_BID (écart moyen de -0,86 trente-deuxième sur les 113 dates comparables), probablement à cause d'horaires de cotation différents. Les deux sources sont conservées telles quelles.
+- **Composition du panier** : `Basket.csv` donne les titres livrables à l'échéance. 6 des 12 titres sont émis après le début du future (2024-12-20), donc à chaque date l'ensemble des candidats au CTD est plus restreint que le panier complet.
 - **Fenêtres différentes** : les séries de prix dépassent largement la vie du future (jusqu'au 2026-11-26) et démarrent à des dates hétérogènes selon les titres.
 - **Instantanés** : montants en circulation, SOMA et facteur risque (`Bonds.csv`) sont un cliché à la date de capture, pas des données historiques. Le panier n'est pas daté.
 - **Valeurs manquantes** : `Risque CTD` est vide aux dates 2025-08-19 et 2025-09-03.
@@ -103,6 +104,6 @@ Le détail est dans `data/Anomalies.md`. À garder en tête avant toute statisti
 
 ## Points à clarifier
 
-- Obtenir les séries de prix manquantes de T 2 ⅞ 05/15/32 avant 2025-05-20, ou décider de s'en passer.
+- Décider s'il faut demander les séries de prix manquantes de T 2 ⅞ 05/15/32 avant 2025-05-20 (le titre est émis en 2022 : le manque vient de la source), ou s'en passer.
 - Unité de `Risque fwd future` et `Risque CTD` (probablement une duration modifiée en années).
 - Sens exact de `Rendement convention (%)` dans `Basket.csv` et signification d'« Increase Price » dans `Bonds.csv`.

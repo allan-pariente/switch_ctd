@@ -20,14 +20,15 @@ Tout est dans `data/`. Les CSV sont en UTF-8 avec BOM, séparés par des virgule
 
 ```
 data/
-├── Bonds.csv            # description des 12 titres
-├── Basket.csv           # panier livrable du future
-├── Future_SEP25.csv     # série quotidienne du future et de son CTD
-├── Prices_Wide.csv      # prix quotidiens, une colonne par titre
-├── Prices_Long.csv      # mêmes prix, une ligne par date et par titre
-├── README.md            # présentation du jeu de données consolidé
-├── Anomalies.md         # anomalies détectées et traitements retenus
-└── Data_Dictionary.md   # libellé d'origine, unité et remarque pour chaque colonne
+└── data_row/
+    ├── Bonds.csv            # description des 12 titres
+    ├── Basket.csv           # panier livrable du future
+    ├── Future_SEP25.csv     # série quotidienne du future et de son CTD
+    ├── Prices_Wide.csv      # prix quotidiens, une colonne par titre
+    ├── Prices_Long.csv      # mêmes prix, une ligne par date et par titre
+    ├── README.md            # présentation du jeu de données consolidé
+    ├── Anomalies.md         # anomalies détectées et traitements retenus
+    └── Data_Dictionary.md   # libellé d'origine, unité et remarque pour chaque colonne
 ```
 
 ### Contenu des fichiers

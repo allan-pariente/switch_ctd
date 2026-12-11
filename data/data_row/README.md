@@ -34,6 +34,5 @@ Source : Data_Bond_Future.zip (dossier ENSAE, 29 fichiers : 12 captures PNG de d
 
 - PX_VOLUME (« N/A N/A », erreur Bloomberg, sur 100 % des lignes des 12 séries).
 - Colonne « Custom Bond » du panier (vide) et champ « Série » des captures (vide).
-- Formules Bloomberg _xll.BDH des séries (valeur en cache utilisée).
 
 _Les feuilles README, decision_journal et data_dictionnary sont ici en Markdown ; les autres feuilles sont en CSV (UTF-8 avec BOM, séparateur virgule, point décimal, dates AAAA-MM-JJ)._

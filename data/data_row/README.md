@@ -36,4 +36,4 @@ Source : Data_Bond_Future.zip (dossier ENSAE, 29 fichiers : 12 captures PNG de d
 - Colonne « Custom Bond » du panier (vide) et champ « Série » des captures (vide).
 - Formules Bloomberg _xll.BDH des séries (valeur en cache utilisée).
 
-_Les feuilles Lisez-moi, Anomalies et Dictionnaire sont ici en Markdown ; les autres feuilles sont en CSV (UTF-8 avec BOM, séparateur virgule, point décimal, dates AAAA-MM-JJ)._
+_Les feuilles README, decision_journal et data_dictionnary sont ici en Markdown ; les autres feuilles sont en CSV (UTF-8 avec BOM, séparateur virgule, point décimal, dates AAAA-MM-JJ)._

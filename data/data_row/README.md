@@ -6,13 +6,13 @@ Source : Data_Bond_Future.zip (dossier ENSAE, 29 fichiers : 12 captures PNG de d
 
 | Feuille | Fichier | Description | Nb de lignes |
 |---|---|---|---|
-| Obligations | `csv/Bonds.csv` | Les 12 titres (1 ligne par titre) : identifiants, dates, coupon, montants, SOMA, adjudications, métadonnées des séries. Issu des 12 captures PNG. | 12 |
-| Panier | `csv/Basket.csv` | Panier des titres livrables à l'échéance du future (12 titres) : prix, facteur de conversion, base, repo. Issu de « Bond Future - Basket.xlsx ». | 12 |
-| Future_SEPT25 | `csv/Future_SEP25.csv` | Série quotidienne du future SEPT 25 (CTD, base, repo…), du 2024-12-20 au 2025-09-19. Issu de « Bond Future - SEPT 25.xlsx ». | 187 |
-| Prix_Large | `csv/Prices_Wide.csv` | PX_BID quotidien des 12 titres, 1 colonne par titre (vide = pas de donnée). Issu de Bond Price Time Series/bond1…12.xlsx. | 553 |
-| Prix_Long | `csv/Prices_Long.csv` | Mêmes prix que Prix_Large, format long (une ligne par date et par titre). | 5309 |
-| Anomalies | `md/Anomalies.md` | Toutes les anomalies et décisions de traitement, classées par importance. | 18 |
-| Dictionnaire | `md/Data_Dictionary.md` | Libellé d'origine, unité et remarque pour chaque colonne. | 38 |
+| Obligations | `bonds.csv` | Les 12 titres (1 ligne par titre) : identifiants, dates, coupon, montants, SOMA, adjudications, métadonnées des séries. Issu des 12 captures PNG. | 12 |
+| Panier | `basket.csv` | Panier des titres livrables à l'échéance du future (12 titres) : prix, facteur de conversion, base, repo. Issu de « Bond Future - Basket.xlsx ». | 12 |
+| Future_SEPT25 | `future_SEP25.csv` | Série quotidienne du future SEPT 25 (CTD, base, repo…), du 2024-12-20 au 2025-09-19. Issu de « Bond Future - SEPT 25.xlsx ». | 187 |
+| Prix_Large | `prices_wide.csv` | PX_BID quotidien des 12 titres, 1 colonne par titre (vide = pas de donnée). Issu de Bond Price Time Series/bond1…12.xlsx. | 553 |
+| Prix_Long | `prices_long.csv` | Mêmes prix que Prix_Large, format long (une ligne par date et par titre). | 5309 |
+| Anomalies | `decision_journal.md` | Toutes les anomalies et décisions de traitement, classées par importance. | 18 |
+| Dictionnaire | `data_dictionary.md` | Libellé d'origine, unité et remarque pour chaque colonne. | 38 |
 
 ## Conventions
 

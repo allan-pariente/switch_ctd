@@ -54,9 +54,9 @@ data/
 ```python
 import pandas as pd
 
-bonds  = pd.read_csv("data/Bonds.csv", parse_dates=["Date émission", "Date maturité"])
-future = pd.read_csv("data/Future_SEP25.csv", parse_dates=["Date de transaction"])
-prices = pd.read_csv("data/Prices_Long.csv", parse_dates=["Date"])
+bonds  = pd.read_csv("data/data_row/bonds.csv", parse_dates=["Date émission", "Date maturité"])
+future = pd.read_csv("data/data_row/future_SEP25.csv", parse_dates=["Date de transaction"])
+prices = pd.read_csv("data/data-row/prices_long.csv", parse_dates=["Date"])
 
 # Exemple : joindre le prix du CTD du jour au future
 df = future.merge(
